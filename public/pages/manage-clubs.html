@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage clubs | Coventry Clubs</title>
+  <link rel="icon" type="image/x-icon" href="..\images\logo\favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="section manage-clubs-page">
+    <div class="manage-header">
+      <div>
+        <p class="eyebrow">My workspace</p>
+        <h1>Manage clubs</h1>
+        <p class="manage-subtitle" id="manageSubtitle">View clubs you lead, assist, or belong to.</p>
+      </div>
+      <div class="manage-header-actions">
+        <a class="btn btn-outline-ink" id="manageCreateEventBtn" href="./create-event.html" hidden>Create event</a>
+        <a class="btn btn-primary" data-hide-for-admin href="./create-club.html">Start a club</a>
+      </div>
+    </div>
+
+    <div class="category-tabs" id="manageTabs" role="tablist" aria-label="Filter your clubs" hidden>
+      <button class="category-tab active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+      <button class="category-tab" type="button" role="tab" aria-selected="false" data-filter="leading">Leading</button>
+      <button class="category-tab" type="button" role="tab" aria-selected="false" data-filter="member">Member</button>
+    </div>
+
+    <p class="manage-status" id="manageStatus" role="status" aria-live="polite">Loading your clubs...</p>
+    <div class="club-grid" id="manageClubGrid" aria-live="polite"></div>
+
+    <div class="empty-state" id="manageEmpty" hidden>
+      <p id="manageEmptyText">You haven't joined or created any clubs yet.</p>
+      <div class="manage-empty-actions">
+        <a class="btn btn-primary" href="./clubs.html#clubs">Browse clubs</a>
+        <a class="btn btn-outline-ink" data-hide-for-admin href="./create-club.html">Start a club</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Coventry University</span>
+    <a href="mailto:clubs@coventry.edu.kz">clubs@coventry.edu.kz</a>
+    <span>Need help? We are here for you.</span>
+  </footer>
+
+  <script src="../js/header.js"></script>
+  <script src="../js/manage-clubs.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,242 @@
+<!-- It is a univercity clubs website, where students can create or join clubs, inspect them,
+ create or registarte for club events, managing the university life. -->
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>  <!-- Basic page information and mobile-friendly settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover student clubs at Coventry University.">
+    <title>Coventry University | Student Clubs</title>
+    <link rel="icon" type="image/x-icon" href="..\images\logo\favicon.ico">
+      <!-- Connect Google Fonts to use custom fonts throughout the website -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+
+  <body>
+
+    <div id="siteHeader"></div>
+  
+    <main>
+    <!-- Hero: page title, primary actions and live directory numbers -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="section hero-inner">
+        <div>
+          <p class="eyebrow" data-rise style="--d:0">Coventry University</p>
+          <h1 id="heroTitle" data-rise style="--d:1">Student clubs <span>and societies</span></h1>
+          <p class="hero-lead" data-rise style="--d:2">Browse registered clubs, follow upcoming events and apply to join with your university account.</p>
+          <div class="hero-actions" data-rise style="--d:3">
+            <a class="btn btn-primary" href="#clubs">Browse clubs <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-ghost" data-hide-for-admin href="./create-club.html">Start a club</a>
+          </div>
+        </div>
+        <dl class="hero-stats" data-rise style="--d:4">
+          <div><dt>Clubs</dt><dd id="heroClubs">&ndash;</dd></div>
+          <div><dt>Categories</dt><dd id="heroCategories">&ndash;</dd></div>
+          <div><dt>Upcoming events</dt><dd id="heroEvents">&ndash;</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Upcoming events: news-style horizontal card carousel, refreshed every minute -->
+    <section class="events-carousel section" id="events" aria-labelledby="eventsTitle">
+      <div class="events-carousel-head">
+        <div>
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Campus calendar</p>
+          <h2 id="eventsTitle">Upcoming events</h2>
+        </div>
+        <div class="events-carousel-controls">
+          <button class="carousel-nav-btn" id="eventsPrev" type="button" aria-label="Previous upcoming events" disabled>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+          </button>
+          <button class="carousel-nav-btn" id="eventsNext" type="button" aria-label="Next upcoming events" disabled>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="events-carousel-viewport" id="eventsViewport">
+        <ul class="events-news-track" id="eventsList" aria-live="polite">
+          <li class="events-news-empty">Loading events&hellip;</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Latest announcements strip: compact 3-up horizontal carousel with archive & reader modals -->
+    <section class="announcements-board section" id="announcements" aria-labelledby="announcementTitle">
+      <div class="announcements-header">
+        <div class="announcements-heading-group">
+          <p class="eyebrow">Noticeboard</p>
+          <div class="announcements-title-row">
+            <h2 id="announcementTitle">Latest announcements</h2>
+            <span class="members-count-badge" id="announcementsCount">0</span>
+          </div>
+        </div>
+
+        <div class="announcements-controls">
+          <div class="announcements-filter" id="announcementsFilter" role="group" aria-label="Filter announcements" hidden>
+            <button type="button" class="announcements-filter-btn is-active" data-scope="all" aria-pressed="true">All</button>
+            <button type="button" class="announcements-filter-btn" data-scope="my-clubs" aria-pressed="false">My clubs</button>
+          </div>
+          <a class="btn btn-primary announcements-create-btn" id="createAnnouncementBtn" href="./create-announcement.html" hidden>Create an announcement</a>
+          <button type="button" class="btn btn-outline-ink announcements-view-all-btn" id="viewAllAnnouncementsBtn" hidden>View all</button>
+          <div class="events-carousel-controls">
+            <button class="carousel-nav-btn" id="announcementsPrev" type="button" aria-label="Previous announcements" disabled>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+            </button>
+            <button class="carousel-nav-btn" id="announcementsNext" type="button" aria-label="Next announcements" disabled>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="announcements-viewport" id="announcementsViewport">
+        <div class="announcements-feed" id="announcementsFeed" aria-live="polite">
+          <p class="announcements-empty">Loading announcements&hellip;</p>
+        </div>
+      </div>
+    </section>
+
+       <!-- Main club directory where students can browse available clubs -->
+    <section class="directory section" id="clubs" aria-labelledby="directoryTitle">
+      <!-- Directory heading and number of available clubs -->
+      <div class="directory-heading" data-reveal>
+        <div>
+          <p class="eyebrow">Directory</p>
+          <h2 id="directoryTitle">All clubs</h2>
+        </div>
+        <p class="club-count" id="clubCount" aria-live="polite"></p>
+      </div>
+
+      <!-- Category buttons used to filter clubs -->
+      <div class="category-tabs" id="categories" aria-label="Club categories" role="tablist">
+        <button class="category-tab active" type="button" role="tab" aria-selected="true" data-category="All Clubs">All Clubs</button>
+      </div>
+    <!-- Club cards are added here dynamically using JavaScript -->
+      <div class="club-grid" id="clubGrid" aria-live="polite"></div>
+
+      <!-- Message displayed when no clubs match the search or selected category -->
+      <p class="empty-state" id="emptyState" hidden>No clubs found. Try a different search or category.</p>
+    </section>
+    </main>
+
+    <!-- Footer containing university information and contact details -->
+    <footer id="support">
+      <span>Coventry University</span>
+      <a href="mailto:clubs@coventry.edu.kz">clubs@coventry.edu.kz</a>
+      <span>Need help? We are here for you.</span>
+    </footer>
+
+     <!-- Modal window displaying additional information about a selected club -->
+    <div class="modal" id="clubModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-panel">
+           <!-- Button for closing the club details window -->
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close club details">&times;</button>
+         <!-- Club information is filled in dynamically when a card is selected -->
+        <img id="modalImage" src="" alt="">
+        <div class="modal-content">
+          <p class="category-label" id="modalCategory"></p>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDescription"></p>
+          <!-- List of activities offered by the selected club -->
+          <h3>What we do</h3>
+          <ul id="modalActivities"></ul>
+
+          <!-- Join button and message showing the result of the action -->
+          <button class="join-button" id="joinButton" type="button">Join Club</button>
+          <p class="placeholder-message" id="joinMessage" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <!-- Read Announcement Modal -->
+    <div class="modal club-mgmt-modal" id="readAnnouncementModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="readAnnouncementTitle">
+      <div class="club-mgmt-panel">
+        <button class="modal-close" id="readAnnouncementClose" type="button" aria-label="Close announcement">&times;</button>
+        <div class="club-mgmt-header">
+          <div class="announcement-card-meta">
+            <span id="readAnnouncementClubWrap"></span>
+            <span class="announcement-time" id="readAnnouncementTime"></span>
+          </div>
+          <h2 id="readAnnouncementTitle"></h2>
+        </div>
+        <p class="announcement-modal-body" id="readAnnouncementContent"></p>
+        <div class="announcement-card-footer">
+          <span class="announcement-author" id="readAnnouncementAuthor"></span>
+          <div class="announcement-card-actions" id="readAnnouncementActions"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Announcements Archive Modal -->
+    <div class="modal club-mgmt-modal" id="announcementsArchiveModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archiveAnnouncementsTitle">
+      <div class="club-mgmt-panel announcements-archive-panel">
+        <button class="modal-close" id="archiveAnnouncementsClose" type="button" aria-label="Close all announcements">&times;</button>
+        <div class="club-mgmt-header">
+          <p class="eyebrow">Noticeboard</p>
+          <div class="announcements-title-row">
+            <h2 id="archiveAnnouncementsTitle">All announcements</h2>
+            <span class="members-count-badge" id="archiveAnnouncementsCount">0</span>
+          </div>
+          <input type="search" id="archiveAnnouncementSearch" class="announcements-archive-search" placeholder="Search by title, club, author, or text..." aria-label="Search announcements">
+        </div>
+        <div class="announcements-archive-list" id="archiveAnnouncementsList" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Edit Announcement Modal -->
+    <div class="modal club-mgmt-modal" id="editAnnouncementModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editAnnouncementTitle">
+      <div class="club-mgmt-panel">
+        <button class="modal-close" id="editAnnouncementClose" type="button" aria-label="Close edit announcement window">&times;</button>
+        <div class="club-mgmt-header">
+          <p class="eyebrow">Noticeboard</p>
+          <h2 id="editAnnouncementTitle">Edit announcement</h2>
+          <p>Update the announcement title or message.</p>
+        </div>
+
+        <form id="editAnnouncementForm" novalidate>
+          <div class="field">
+            <label for="editAnnouncementTitleInput">Title</label>
+            <input id="editAnnouncementTitleInput" name="title" type="text" maxlength="255" required>
+            <p class="field-error" id="editAnnouncementTitleError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="editAnnouncementContentInput">Message</label>
+            <textarea class="announcement-textarea" id="editAnnouncementContentInput" name="content" rows="5" maxlength="4000" required></textarea>
+            <p class="field-error" id="editAnnouncementContentError" role="alert"></p>
+          </div>
+
+          <p class="field-error form-error" id="editAnnouncementFormError" role="alert"></p>
+
+          <div class="club-mgmt-actions">
+            <button class="btn btn-outline-ink" id="editAnnouncementCancelBtn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="editAnnouncementSaveBtn" type="submit">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Announcement Confirmation Modal -->
+    <div class="modal confirm-modal" id="deleteAnnouncementModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteAnnouncementTitle">
+      <div class="confirm-panel">
+        <h2 id="deleteAnnouncementTitle">Delete announcement?</h2>
+        <p class="confirm-message" id="deleteAnnouncementMessage"></p>
+        <p class="field-error" id="deleteAnnouncementError" role="alert"></p>
+        <div class="confirm-modal-actions">
+          <button class="btn btn-danger-solid" id="deleteAnnouncementConfirmBtn" type="button">Delete</button>
+          <button class="btn btn-outline-ink" id="deleteAnnouncementCancelBtn" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small notification message used to display feedback to the user -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/header.js"></script>
+    <script src="../js/clubs.js"></script>
+    <script src="../js/events-ticker.js"></script>
+    <script src="../js/announcements.js"></script>
+  </body>
+</html>

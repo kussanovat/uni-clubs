@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an event | Coventry Clubs</title>
+  <link rel="icon" type="image/x-icon" href="..\images\logo\favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="section event-form-page">
+    <header class="event-page-header">
+      <h1>Create an event</h1>
+      <p class="event-form-subtitle">Share what your club is planning with the campus community.</p>
+    </header>
+
+    <section class="event-guard-card" id="eventGuard" hidden aria-live="polite">
+      <h2 id="eventGuardTitle">Club leader access required</h2>
+      <p id="eventGuardText">Sign in as a club leader to publish events for clubs you own.</p>
+      <div class="event-guard-actions">
+        <a class="btn btn-primary" href="./clubs.html#clubs">Browse clubs</a>
+        <a class="btn btn-outline-ink" data-hide-for-admin href="./create-club.html">Start a club</a>
+      </div>
+    </section>
+
+    <form id="eventForm" class="event-form" novalidate hidden>
+      <div class="field event-field">
+        <label for="eventTitle">Event Title</label>
+        <input class="event-input" id="eventTitle" name="title" type="text" maxlength="150" required
+          placeholder="Enter event title" aria-describedby="eventTitleError">
+        <p class="field-error" id="eventTitleError" role="alert"></p>
+      </div>
+
+      <div class="field event-field">
+        <label id="eventClubLabel" for="clubPickerTrigger">Choose Your Club</label>
+        <input id="eventClubId" name="club_id" type="hidden">
+        <button id="clubPickerTrigger" type="button" class="event-select-trigger" aria-haspopup="dialog"
+          aria-expanded="false" aria-labelledby="eventClubLabel clubPickerText" aria-describedby="eventClubError">
+          <span id="clubPickerText" class="is-placeholder">Select your club</span>
+          <svg class="event-select-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 7.5 10 12l4.5-4.5" />
+          </svg>
+        </button>
+        <p class="field-error" id="eventClubError" role="alert"></p>
+      </div>
+
+      <div class="event-datetime-row">
+        <div class="field event-field event-picker-field">
+          <label for="eventDate">Date</label>
+          <div class="event-input-pill" id="dateInputPill">
+            <input id="eventDate" name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/yy"
+              maxlength="10" aria-describedby="eventDateError">
+            <button id="datePickerToggle" type="button" class="event-field-icon-btn" aria-label="Open calendar"
+              aria-expanded="false" aria-controls="calendarPopover">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.75" y="4" width="14.5" height="13.25" rx="2.2" />
+                <path d="M6.5 2.25v3.2M13.5 2.25v3.2M2.75 8h14.5" />
+              </svg>
+            </button>
+          </div>
+          <div class="event-popover calendar-popover" id="calendarPopover" role="dialog" aria-label="Choose event date"
+            hidden>
+            <div class="calendar-header">
+              <button type="button" class="calendar-nav-btn" id="calendarPrevMonth" aria-label="Previous month">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 3.5 5.5 8 10 12.5" />
+                </svg>
+              </button>
+              <strong class="calendar-month-label" id="calendarMonthLabel"></strong>
+              <button type="button" class="calendar-nav-btn" id="calendarNextMonth" aria-label="Next month">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3.5 10.5 8 6 12.5" />
+                </svg>
+              </button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+          <p class="field-error" id="eventDateError" role="alert"></p>
+        </div>
+
+        <div class="field event-field event-picker-field">
+          <label for="eventTime">Time</label>
+          <div class="event-input-pill" id="timeInputPill">
+            <input id="eventTime" name="time" type="text" inputmode="numeric" autocomplete="off" placeholder="-- : --"
+              maxlength="5" aria-describedby="eventTimeError">
+            <button id="timePickerToggle" type="button" class="event-field-icon-btn" aria-label="Open time picker"
+              aria-expanded="false" aria-controls="timePopover">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.25" />
+                <path d="M10 5.75V10l2.75 1.75" />
+              </svg>
+            </button>
+          </div>
+          <div class="event-popover time-popover" id="timePopover" role="dialog" aria-label="Choose event time" hidden>
+            <div class="time-columns">
+              <div class="time-column">
+                <span class="time-column-label" id="hourColLabel">Hour</span>
+                <div class="time-scroll-list" id="hourScrollList" role="listbox" aria-labelledby="hourColLabel"></div>
+              </div>
+              <div class="time-column">
+                <span class="time-column-label" id="minuteColLabel">Minute</span>
+                <div class="time-scroll-list" id="minuteScrollList" role="listbox" aria-labelledby="minuteColLabel">
+                </div>
+              </div>
+            </div>
+            <div class="time-popover-footer">
+              <span class="time-preview-value" id="timePreviewValue">09:00</span>
+              <button type="button" class="time-done-btn" id="timeDoneBtn">Done</button>
+            </div>
+          </div>
+          <p class="field-error" id="eventTimeError" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="field event-field">
+        <label for="eventLocation">Location</label>
+        <input class="event-input" id="eventLocation" name="location" type="text" maxlength="255" required
+          placeholder="Enter event location" aria-describedby="eventLocationError">
+        <p class="field-error" id="eventLocationError" role="alert"></p>
+      </div>
+
+      <div class="field event-field">
+        <label for="eventBanner">Event Banner <span class="label-optional">(Optional)</span></label>
+        <input id="eventBanner" name="banner" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div class="event-banner-dropzone" id="bannerDropzone" tabindex="0" role="button"
+          aria-label="Upload a landscape event banner image" aria-describedby="eventBannerError">
+          <div class="event-banner-empty" id="bannerEmptyState">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="22" height="18" rx="3" />
+              <circle cx="9.5" cy="10.8" r="1.8" />
+              <path d="m25 18.5-5.6-5.2a1.6 1.6 0 0 0-2.2.1l-4.5 4.6-2.4-2.1a1.6 1.6 0 0 0-2.1.1L3 20.5" />
+            </svg>
+            <strong>Upload a landscape image</strong>
+          </div>
+          <div class="event-banner-preview" id="bannerPreviewState" hidden>
+            <img id="bannerPreviewImg" src="" alt="Selected event banner preview">
+            <div class="event-banner-preview-bar">
+              <span class="event-banner-filename" id="bannerFileName"></span>
+              <div class="event-banner-preview-actions">
+                <button type="button" class="banner-action-btn" id="bannerChangeBtn">Change</button>
+                <button type="button" class="banner-action-btn is-danger" id="bannerRemoveBtn">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="field-hint">Optional · Landscape image, such as JPG, PNG or WebP (max 2 MB).</p>
+        <p class="field-error" id="eventBannerError" role="alert"></p>
+      </div>
+
+      <div class="field event-field">
+        <label for="eventDescription">Description</label>
+        <textarea class="event-textarea" id="eventDescription" name="description" rows="5" maxlength="2000" required
+          placeholder="Describe your event..." aria-describedby="eventDescriptionError"></textarea>
+        <p class="field-error" id="eventDescriptionError" role="alert"></p>
+      </div>
+
+      <p class="field-error form-error" id="eventFormError" role="alert"></p>
+
+      <div class="event-form-actions">
+        <a class="event-cancel-link" href="./manage-clubs.html">Cancel</a>
+        <button class="event-submit-btn" id="createEventSubmit" type="submit">Create Event</button>
+      </div>
+    </form>
+
+    <section class="event-success-card" id="eventSuccess" role="status" hidden>
+      <h2>Event published</h2>
+      <p id="eventSuccessText">Your event is live and now appears in Upcoming events on the main page.</p>
+      <div class="event-guard-actions">
+        <a class="btn btn-primary" href="./clubs.html#events">View in Upcoming events</a>
+        <button class="btn btn-outline-ink" id="createAnotherEventBtn" type="button">Create another event</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal club-picker-modal" id="clubPickerModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="clubPickerTitle">
+    <div class="club-picker-panel">
+      <button class="modal-close club-picker-close" id="clubPickerClose" type="button"
+        aria-label="Close club selector">&times;</button>
+      <div class="club-picker-header">
+        <h2 id="clubPickerTitle">Choose your club</h2>
+        <p>Select one of the clubs you lead.</p>
+      </div>
+      <div class="club-picker-list" id="clubPickerList" role="listbox" aria-label="Clubs you own"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Coventry University</span>
+    <a href="mailto:clubs@coventry.edu.kz">clubs@coventry.edu.kz</a>
+    <span>Need help? We are here for you.</span>
+  </footer>
+
+  <script src="../js/header.js"></script>
+  <script src="../js/create-event.js"></script>
+</body>
+
+</html>

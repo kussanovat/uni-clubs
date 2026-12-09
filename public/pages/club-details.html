@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Club Details | Coventry University</title>
+    <link rel="icon" type="image/x-icon" href="..\images\logo\favicon.ico">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Existing website styles -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div id="siteHeader"></div>
+
+    <!-- Main Club Details -->
+    <main class="club-details-page">
+
+        <section class="club-hero" aria-labelledby="clubName">
+            <div class="section">
+                <a class="back-link" href="./clubs.html#clubs">&larr; Back to clubs</a>
+
+                <div class="club-hero-inner">
+                    <div class="club-heading">
+                        <p class="category-label" id="clubCategory">Club category</p>
+                        <h1 id="clubName">Club name</h1>
+                    </div>
+
+                    <div class="club-banner-frame">
+                        <img id="clubBanner" src="" alt="" hidden>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section club-body">
+            <div class="club-overview" data-reveal>
+
+                <!-- Club Description and Activities -->
+                <section class="club-information">
+                    <div class="club-info-header">
+                        <div>
+                            <p class="eyebrow">Overview</p>
+                            <h2>About the club</h2>
+                        </div>
+
+                        <div class="club-action-bar" id="clubActionBar" role="toolbar" aria-label="Club management actions" hidden>
+                            <button class="club-action-btn" id="manageMembersBtn" type="button" title="Manage members" aria-label="Manage members" hidden>
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="7.5" cy="6.5" r="2.75"/>
+                                    <path d="M2.5 16a5 5 0 0 1 10 0"/>
+                                    <circle cx="13.8" cy="7.2" r="2.1"/>
+                                    <path d="M13.5 11.4a4.2 4.2 0 0 1 4 4.6"/>
+                                </svg>
+                            </button>
+
+                            <button class="club-action-btn" id="editClubBtn" type="button" title="Edit club" aria-label="Edit club" hidden>
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M13.8 3.2a1.9 1.9 0 0 1 2.7 2.7L6.8 15.6l-3.6.9.9-3.6 9.7-9.7z"/>
+                                    <path d="m11.9 5.1 2.7 2.7"/>
+                                </svg>
+                            </button>
+
+                            <button class="club-action-btn" id="leaveClubBtn" type="button" title="Leave club" aria-label="Leave club" hidden>
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9.5 3.2H4.8a1.6 1.6 0 0 0-1.6 1.6v10.4a1.6 1.6 0 0 0 1.6 1.6h4.7"/>
+                                    <path d="M9.5 4.2 14 2.8v14.4l-4.5-1.4"/>
+                                    <path d="M13.5 10h4.2M15.8 7.8 18 10l-2.2 2.2"/>
+                                </svg>
+                            </button>
+
+                            <button class="club-action-btn is-danger" id="deleteClubBtn" type="button" title="Delete club" aria-label="Delete club" hidden>
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3.5 5.5h13"/>
+                                    <path d="M7.5 5.5V3.8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.7"/>
+                                    <path d="M5.5 5.5 6.3 16a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-10.5"/>
+                                    <path d="M8.5 8.8v5.2M11.5 8.8v5.2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="club-action-status" id="clubActionStatus" role="status" aria-live="polite"></p>
+
+                    <p id="clubDescription">Club description will appear here.</p>
+
+                    <h3>Activities</h3>
+                    <ul id="clubActivities">
+                        <li>Activities coming soon.</li>
+                    </ul>
+
+                    <!-- Join Club -->
+                    <button
+                        class="join-button"
+                        id="joinClubButton"
+                        type="button">
+                        Join club
+                    </button>
+
+                    <p
+                        class="placeholder-message"
+                        id="joinMessage"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+                </section>
+
+                <!-- Club Leader -->
+                <aside class="club-leader">
+                    <p class="eyebrow">Leadership</p>
+                    <h2>Head of the club</h2>
+
+                    <div class="leader-photo-frame">
+                        <img
+                            id="leaderPhoto"
+                            src=""
+                            alt="Club leader"
+                            hidden>
+
+                        <div
+                            class="leader-photo-placeholder"
+                            id="leaderPhotoPlaceholder">
+                            Profile photo
+                        </div>
+                    </div>
+
+                    <p id="leaderName">Leader information coming soon.</p>
+                    <p class="leader-contact" id="leaderContact" hidden>
+                    Contact leader: <a id="leaderEmailLink" href="#"></a>
+                    </p>
+                </aside>
+
+            </div>
+
+            <!-- Message displayed if the selected club doesn't exist -->
+            <p id="clubNotFound" class="empty-state" hidden>
+                Sorry, we couldn't find this club.
+                <a href="./clubs.html#clubs">Return to clubs</a>.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Edit Club Modal -->
+    <div class="modal club-mgmt-modal" id="editClubModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editClubTitle">
+        <div class="club-mgmt-panel club-edit-panel">
+            <button class="modal-close club-mgmt-close" id="editClubClose" type="button" aria-label="Close edit club window">&times;</button>
+            <div class="club-mgmt-header">
+                <p class="eyebrow">Club settings</p>
+                <h2 id="editClubTitle">Edit club</h2>
+                <p>Update club details, banner, activities, or president profile photo.</p>
+            </div>
+
+            <form id="editClubForm" novalidate>
+                <div class="field">
+                    <label for="editClubName">Club title</label>
+                    <input id="editClubName" name="name" type="text" maxlength="150" required>
+                    <p class="field-error" id="editClubNameError" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="editClubCategory">Category</label>
+                    <select id="editClubCategory" name="category_id" required>
+                        <option value="">Loading categories...</option>
+                    </select>
+                    <p class="field-error" id="editClubCategoryError" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="editClubDescription">Description</label>
+                    <textarea id="editClubDescription" name="description" rows="4" maxlength="2000" required></textarea>
+                    <p class="field-error" id="editClubDescriptionError" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="editClubActivities">Activities</label>
+                    <textarea id="editClubActivities" name="activities" rows="3" placeholder="One activity per line"></textarea>
+                    <p class="field-hint">Enter one activity per line.</p>
+                </div>
+
+                <div class="field">
+                    <label for="editClubBanner">Club banner (PNG, JPG or WebP, max 2 MB)</label>
+                    <div class="edit-image-row">
+                        <img class="edit-image-preview" id="editBannerPreview" src="/images/logo/placeholder-club.png" alt="Club banner preview">
+                        <input id="editClubBanner" name="banner" type="file" accept="image/png,image/jpeg,image/webp">
+                    </div>
+                    <p class="field-error" id="editClubBannerError" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="editLeaderPhoto">Head of club profile picture (PNG, JPG or WebP, max 2 MB)</label>
+                    <div class="edit-image-row">
+                        <img class="edit-image-preview is-avatar" id="editLeaderPhotoPreview" src="/images/logo/placeholder-club.png" alt="President profile preview">
+                        <input id="editLeaderPhoto" name="leader_photo" type="file" accept="image/png,image/jpeg,image/webp">
+                    </div>
+                    <p class="field-hint" id="editLeaderPhotoHint">Updates the current club president's profile picture.</p>
+                    <p class="field-error" id="editLeaderPhotoError" role="alert"></p>
+                </div>
+
+                <p class="field-error form-error" id="editClubFormError" role="alert"></p>
+
+                <div class="club-mgmt-actions">
+                    <button class="btn btn-outline-ink" id="editClubCancelBtn" type="button">Cancel</button>
+                    <button class="btn btn-primary" id="editClubSaveBtn" type="submit">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manage Members Modal -->
+    <div class="modal club-mgmt-modal" id="manageMembersModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="manageMembersTitle">
+        <div class="club-mgmt-panel club-members-panel">
+            <button class="modal-close club-mgmt-close" id="manageMembersClose" type="button" aria-label="Close member management window">&times;</button>
+            <div class="club-mgmt-header">
+                <p class="eyebrow">Roster</p>
+                <div class="members-title-row">
+                    <h2 id="manageMembersTitle">Manage members</h2>
+                    <span class="members-count-badge" id="membersCountBadge">0</span>
+                </div>
+                <p>Review active club members or remove a member from the club.</p>
+            </div>
+
+            <p class="club-action-status" id="membersModalStatus" role="status" aria-live="polite"></p>
+
+            <div class="members-table-wrap">
+                <table class="members-table">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                            <th class="members-action-col">Kick</th>
+                        </tr>
+                    </thead>
+                    <tbody id="membersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal confirm-modal" id="confirmActionModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="confirm-panel">
+            <h2 id="confirmModalTitle">Confirm action</h2>
+            <p class="confirm-message" id="confirmModalMessage"></p>
+            <p class="field-error" id="confirmModalError" role="alert"></p>
+            <div class="confirm-modal-actions">
+                <button class="btn btn-danger-solid" id="confirmPrimaryBtn" type="button">Delete</button>
+                <button class="btn btn-outline-ink" id="confirmCancelBtn" type="button">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <span>Coventry University</span>
+        <a href="mailto:clubs@coventry.edu.kz">clubs@coventry.edu.kz</a>
+        <span>Need help? We are here for you.</span>
+    </footer>
+
+    <script src="../js/header.js"></script>
+    <script src="../js/club-details.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an announcement | Coventry Clubs</title>
+  <link rel="icon" type="image/x-icon" href="..\images\logo\favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="section event-form-page">
+    <header class="event-page-header">
+      <p class="eyebrow">Noticeboard</p>
+      <h1>Create an announcement</h1>
+      <p class="event-form-subtitle">Share important updates with your club members and campus community.</p>
+    </header>
+
+    <section class="event-guard-card" id="announcementGuard" hidden aria-live="polite">
+      <h2 id="announcementGuardTitle">Club leader or administrator access required</h2>
+      <p id="announcementGuardText">Only club leaders, assistants, and administrators can publish announcements.</p>
+      <div class="event-guard-actions">
+        <a class="btn btn-primary" href="./clubs.html#announcements">Back to announcements</a>
+        <a class="btn btn-outline-ink" data-hide-for-admin href="./create-club.html">Start a club</a>
+      </div>
+    </section>
+
+    <form id="announcementForm" class="event-form" novalidate hidden>
+      <div class="field event-field">
+        <label for="announcementTitle">Title</label>
+        <input class="event-input" id="announcementTitle" name="title" type="text" maxlength="255" required placeholder="Enter announcement title" aria-describedby="announcementTitleError">
+        <p class="field-error" id="announcementTitleError" role="alert"></p>
+      </div>
+
+      <div class="field event-field">
+        <label for="announcementClub">Club</label>
+        <select class="event-input announcement-select" id="announcementClub" name="club_id" aria-describedby="announcementClubError">
+          <option value="">Loading clubs...</option>
+        </select>
+        <p class="field-error" id="announcementClubError" role="alert"></p>
+      </div>
+
+      <div class="field event-field">
+        <label for="announcementContent">Message</label>
+        <textarea class="event-textarea announcement-textarea" id="announcementContent" name="content" rows="5" maxlength="4000" required placeholder="Write your announcement..." aria-describedby="announcementContentError"></textarea>
+        <p class="field-error" id="announcementContentError" role="alert"></p>
+      </div>
+
+      <p class="field-error form-error" id="announcementFormError" role="alert"></p>
+
+      <div class="event-form-actions">
+        <a class="event-cancel-link" href="./clubs.html#announcements">Cancel</a>
+        <button class="event-submit-btn" id="createAnnouncementSubmit" type="submit">Publish Announcement</button>
+      </div>
+    </form>
+
+    <section class="event-success-card" id="announcementSuccess" role="status" hidden>
+      <h2>Announcement published</h2>
+      <p id="announcementSuccessText">Your announcement is now live on the noticeboard.</p>
+      <div class="event-guard-actions">
+        <a class="btn btn-primary" href="./clubs.html#announcements">View announcements</a>
+        <button class="btn btn-outline-ink" id="createAnotherAnnouncementBtn" type="button">Post another announcement</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Coventry University</span>
+    <a href="mailto:clubs@coventry.edu.kz">clubs@coventry.edu.kz</a>
+    <span>Need help? We are here for you.</span>
+  </footer>
+
+  <script src="../js/header.js"></script>
+  <script src="../js/create-announcement.js"></script>
+</body>
+</html>

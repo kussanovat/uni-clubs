@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My profile | Coventry Clubs</title>
+  <link rel="icon" type="image/x-icon" href="..\images\logo\favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="profile-body">
+  <div id="siteHeader"></div>
+
+  <main class="section profile-page">
+    <header class="profile-page-header">
+      <p class="eyebrow">Account</p>
+      <h1>My profile</h1>
+      <p class="profile-page-subtitle">Manage your photo, inspect your clubs, and track your upcoming schedule.</p>
+    </header>
+
+    <section class="profile-guard" id="profileGuard" hidden aria-live="polite">
+      <h2>Sign in to view your profile</h2>
+      <p>Use your @coventry.ac.uk account from the top right to see your clubs and event calendar.</p>
+      <a class="btn btn-primary" href="./clubs.html#clubs">Back to clubs</a>
+    </section>
+
+    <div class="profile-grid" id="profileGrid" hidden>
+      <!-- Part 1: Identity & Profile Picture -->
+      <section class="profile-card profile-identity-card" aria-labelledby="profileIdentityHeading">
+        <div class="profile-card-head">
+          <h2 id="profileIdentityHeading">Personal details</h2>
+        </div>
+
+        <div class="profile-avatar-block">
+          <button class="profile-avatar-btn" id="profileAvatarBtn" type="button"
+            aria-label="Change or remove profile picture" aria-haspopup="dialog">
+            <img id="profileAvatarImg" src="" alt="Your profile picture" hidden>
+            <span class="profile-avatar-initials" id="profileAvatarInitials">?</span>
+            <span class="profile-avatar-badge" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M3.2 6.8a1.6 1.6 0 0 1 1.6-1.6h2.1l1.1-1.6h4l1.1 1.6h2.1a1.6 1.6 0 0 1 1.6 1.6v7.8a1.6 1.6 0 0 1-1.6 1.6H4.8a1.6 1.6 0 0 1-1.6-1.6V6.8z" />
+                <circle cx="10" cy="10.6" r="2.7" />
+              </svg>
+            </span>
+          </button>
+          <p class="profile-avatar-hint">Click picture to upload or remove</p>
+          <p class="profile-status" id="profileAvatarStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="profile-fields">
+          <div class="profile-readonly-group">
+            <span class="profile-field-label">Name</span>
+            <div class="profile-readonly-value" id="profileFirstName">&ndash;</div>
+          </div>
+          <div class="profile-readonly-group">
+            <span class="profile-field-label">Surname</span>
+            <div class="profile-readonly-value" id="profileLastName">&ndash;</div>
+          </div>
+          <div class="profile-readonly-group profile-nickname-row">
+            <div>
+              <span class="profile-field-label">Nickname</span>
+              <div class="profile-readonly-value" id="profileUsername">&ndash;</div>
+            </div>
+            <button class="btn btn-outline-ink profile-change-pw-btn" id="changePasswordBtn" type="button">Change password</button>
+          </div>
+        </div>
+        <p class="profile-status" id="profilePasswordStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Part 2: Enrolled / Leading Clubs -->
+      <section class="profile-card profile-clubs-card" aria-labelledby="profileClubsHeading">
+        <div class="profile-card-head profile-card-head-row">
+          <div>
+            <h2 id="profileClubsHeading">My clubs</h2>
+          </div>
+          <span class="members-count-badge" id="profileClubsCount">0</span>
+        </div>
+
+        <ul class="profile-club-list" id="profileClubsList"></ul>
+
+        <div class="profile-clubs-empty" id="profileClubsEmpty" hidden>
+          <p>You are not enrolled in any clubs yet.</p>
+          <a class="btn btn-outline-ink" href="./clubs.html#clubs">Browse clubs</a>
+        </div>
+      </section>
+
+      <!-- Part 3: Interactive Event Calendar -->
+      <section class="profile-card profile-calendar-card" aria-labelledby="profileCalendarHeading">
+        <div class="profile-card-head">
+          <div class="profile-cal-topbar">
+            <h2 id="profileCalendarHeading">Event calendar</h2>
+            <div class="profile-cal-nav">
+              <button type="button" class="calendar-nav-btn" id="calPrevBtn" aria-label="Previous month">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 3.5 5.5 8 10 12.5" />
+                </svg>
+              </button>
+              <strong class="profile-cal-month" id="calMonthLabel"></strong>
+              <button type="button" class="calendar-nav-btn" id="calNextBtn" aria-label="Next month">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3.5 10.5 8 6 12.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-cal-wrap" id="profileCalWrap">
+          <div class="profile-cal-weekdays" aria-hidden="true">
+            <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+          </div>
+          <div class="profile-cal-grid" id="profileCalendarGrid"></div>
+
+          <div class="profile-cal-tooltip" id="calEventTooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="profile-cal-legend">
+          <span><i class="legend-dot is-club" aria-hidden="true"></i> Club event</span>
+          <span><i class="legend-dot is-registered" aria-hidden="true"></i> Signed up</span>
+        </div>
+
+        <div class="profile-cal-selected" id="calSelectedDayPanel" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Profile Picture Modal -->
+  <div class="modal avatar-modal" id="avatarModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="avatarModalTitle">
+    <div class="avatar-modal-panel">
+      <h2 id="avatarModalTitle">Profile picture</h2>
+      <p class="avatar-modal-subtitle">Upload a new PNG, JPG, or WebP photo (max 2 MB) or remove your current picture.
+      </p>
+
+      <div class="avatar-modal-preview-wrap">
+        <div class="avatar-modal-preview">
+          <img id="avatarModalImg" src="" alt="Current profile picture preview" hidden>
+          <span class="profile-avatar-initials" id="avatarModalInitials">?</span>
+        </div>
+      </div>
+
+      <input id="profilePictureInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <p class="field-error" id="avatarModalError" role="alert"></p>
+
+      <div class="avatar-modal-actions">
+        <button class="btn btn-danger-outline" id="avatarRemoveBtn" type="button">Remove</button>
+        <button class="btn btn-primary" id="avatarUploadBtn" type="button">Upload</button>
+        <button class="btn btn-outline-ink" id="avatarCancelBtn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal avatar-modal password-modal" id="changePasswordModal" aria-hidden="true" role="dialog"
+    aria-modal="true" aria-labelledby="changePasswordModalTitle">
+    <div class="avatar-modal-panel">
+      <h2 id="changePasswordModalTitle">Change password</h2>
+      <p class="avatar-modal-subtitle">Choose a new password meeting Medium or Reliable strength standards.</p>
+
+      <form id="changePasswordForm" novalidate>
+        <div class="password-modal-field">
+          <label for="currentPasswordInput">Current password</label>
+          <input id="currentPasswordInput" name="currentPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="password-modal-field">
+          <label for="newPasswordInput">New password</label>
+          <input id="newPasswordInput" name="newPassword" type="password" autocomplete="new-password" maxlength="128" required>
+          <div class="pw-strength is-surface" id="changePasswordStrength" data-level="none" aria-live="polite"></div>
+        </div>
+        <div class="password-modal-field">
+          <label for="confirmNewPasswordInput">Confirm new password</label>
+          <input id="confirmNewPasswordInput" name="confirmNewPassword" type="password" autocomplete="new-password" maxlength="128" required>
+        </div>
+        <p class="field-error" id="changePasswordError" role="alert"></p>
+        <div class="avatar-modal-actions">
+          <button class="btn btn-outline-ink" id="changePasswordCancelBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" id="changePasswordSubmitBtn" type="submit">Save password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <span>Coventry University</span>
+    <a href="mailto:clubs@coventry.edu.kz">clubs@coventry.edu.kz</a>
+    <span>Need help? We are here for you.</span>
+  </footer>
+
+  <script src="../js/header.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+
+</html>

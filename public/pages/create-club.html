@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a club | Coventry Clubs</title>
+  <link rel="icon" type="image/x-icon" href="..\images\logo\favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="section form-page">
+    <h1>Club creation</h1>
+    <p class="form-intro">Fill in all steps and press Apply. An administrator will review your application.</p>
+
+    <form id="clubForm" novalidate>
+
+      <fieldset>
+        <legend>Step 1: Club details</legend>
+
+        <div class="field">
+          <label for="clubName">Club name</label>
+          <input id="clubName" name="clubName" type="text" maxlength="150" required placeholder="ex. Chess club">
+          <p class="field-error" id="clubNameError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="category">Club category</label>
+          <select id="category" name="category" required>
+            <option value="">Loading categories...</option>
+          </select>
+          <p class="field-error" id="categoryError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="logo">Club logo (PNG, JPG or WebP, up to 2 MB)</label>
+          <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp">
+          <p class="field-error" id="logoError" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Step 2: People</legend>
+
+        <div class="field">
+          <span class="label-text">President</span>
+          <p class="president-name" id="presidentName">Loading...</p>
+        </div>
+
+        <div class="field">
+          <label for="vpEmail">Vice-president's university email (optional)</label>
+          <input id="vpEmail" name="vpEmail" type="email" maxlength="255" placeholder="ex. talis@coventry.ac.uk">
+          <p class="field-error" id="vpEmailError" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Step 3: Plans</legend>
+
+        <div class="field">
+          <label for="purpose">Main purpose and objectives of the club</label>
+          <textarea id="purpose" name="purpose" rows="4" maxlength="2000" required placeholder="ex. develop chess"></textarea>
+          <p class="field-error" id="purposeError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="activities">Club activities</label>
+          <textarea id="activities" name="activities" rows="5" aria-describedby="activitiesError" required placeholder="One activity per line, for example: weekly training, charity drive, open-mic night."></textarea>
+          <p class="field-error" id="activitiesError"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Step 4: Consent</legend>
+
+        <div class="field">
+          <label class="checkbox-label" for="consent">
+            <input id="consent" name="consent" type="checkbox" required>
+            <span>I consent that all the info is true and I am taking full responsibility</span>
+          </label>
+          <p class="field-error" id="consentError" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <p class="field-error form-error" id="formError" role="alert"></p>
+      <button class="join-button apply-button" id="applyButton" type="submit">Apply</button>
+    </form>
+
+    <p class="success-message" id="successMessage" role="status" hidden></p>
+  </main>
+
+  <script src="../js/header.js"></script>
+  <script src="../js/create-club.js"></script>
+</body>
+</html>
