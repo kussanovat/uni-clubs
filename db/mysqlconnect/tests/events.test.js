@@ -309,3 +309,86 @@ test("non-members can view event details and register for events", async () => {
     assert.equal(meRegRes.status, 200)
     assert.deepEqual(meRegRes.body, { registered: true })
 })
+
+test("PATCH /events/:id and DELETE /events/:id allow club leaders to edit or delete their club's events", async () => {
+    const existingEvent = {
+        id: 55,
+        club_id: 1,
+        title: "Old Title",
+        description: "Old description.",
+        event_date: "2026-12-15 10:00:00",
+        location: "Room 1",
+        is_registration_open: false,
+        banner: "/images/banners/old.png"
+    }
+    const updateCalls = []
+    const deletedIds = []
+    const deletedImages = []
+
+    const app = express()
+    app.use(express.json())
+    app.use("/events", createEventsRouter({
+        loadUser: async (req) => req._testUser,
+        now: () => FIXED_NOW,
+        getEventById: async (id) => (id === 55 ? { ...existingEvent } : undefined),
+        saveImage: async (_file, folder, prefix) => `/images/${folder}/${prefix}_updated.png`,
+        deleteImage: async (imgPath) => { deletedImages.push(imgPath) },
+        updateEvent: async (...args) => {
+            updateCalls.push(args)
+            return 1
+        },
+        deleteEvent: async (id) => {
+            deletedIds.push(id)
+            return 1
+        }
+    }))
+
+    const dispatch = makeDispatcher(app)
+
+    // Unauthenticated and non-leader users are rejected
+    assert.equal((await dispatch("PATCH", "/55", { title: "New" }, null)).status, 401)
+    assert.equal((await dispatch("DELETE", "/55", undefined, null)).status, 401)
+
+    const otherClubLeader = resolveUserAuthContext({
+        id: 4,
+        first_name: "Ron",
+        last_name: "Weasley",
+        site_role: "user",
+        clubs: [{ id: 2, name: "Volleyball Club", role: "leader" }]
+    })
+    assert.equal((await dispatch("PATCH", "/55", { title: "New" }, otherClubLeader)).status, 403)
+    assert.equal((await dispatch("DELETE", "/55", undefined, otherClubLeader)).status, 403)
+
+    // Invalid time window is rejected
+    const badTime = await dispatch("PATCH", "/55", { event_date: "2026-12-20 18:30:00" }, leaderUser)
+    assert.equal(badTime.status, 400)
+    assert.match(badTime.body.errors.event_date, /09:00 and 18:00/)
+
+    // Valid edit updates fields, replaces banner, and cleans up old banner
+    const pngHeader = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+    const editRes = await dispatch("PATCH", "/55", {
+        title: "Updated Title",
+        description: "Updated description.",
+        event_date: "2026-12-20 14:00:00",
+        location: "Main Hall"
+    }, leaderUser, {
+        banner: { size: pngHeader.length, truncated: false, data: pngHeader }
+    })
+    assert.equal(editRes.status, 200)
+    assert.deepEqual(updateCalls[0], [
+        55,
+        "Updated Title",
+        "Updated description.",
+        "2026-12-20 14:00:00",
+        "Main Hall",
+        false,
+        "/images/banners/event_updated.png"
+    ])
+    assert.deepEqual(deletedImages, ["/images/banners/old.png"])
+
+    // Delete removes event and its banner
+    const delRes = await dispatch("DELETE", "/55", undefined, leaderUser)
+    assert.equal(delRes.status, 200)
+    assert.deepEqual(deletedIds, [55])
+    assert.deepEqual(deletedImages, ["/images/banners/old.png", "/images/banners/old.png"])
+})

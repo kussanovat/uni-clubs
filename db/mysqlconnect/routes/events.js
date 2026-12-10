@@ -266,37 +266,110 @@ export function createEventsRouter(deps = {}) {
                 return res.status(403).send({ error: "You can only manage events for clubs you lead." })
             }
 
-            if (event.event_date) event.event_date = new Date(event.event_date)
+            const title = req.body?.title !== undefined ? readBodyField(req, "title") : (event.title || "").trim()
+            const location = req.body?.location !== undefined ? readBodyField(req, "location") : (event.location || "").trim()
+            const description = req.body?.description !== undefined ? readBodyField(req, "description") : (event.description || "").trim()
+            const isRegistrationOpen = req.body?.is_registration_open !== undefined
+                ? parseRegistrationFlag(req.body.is_registration_open)
+                : Boolean(event.is_registration_open)
 
-            if (req.body.event_date !== undefined) {
-                req.body.event_date = new Date(req.body.event_date)
-                if (Number.isNaN(req.body.event_date.getTime())) {
-                    return res.status(400).send({ error: "Invalid event date." })
+            const errors = {}
+
+            if (!title) {
+                errors.title = "Enter an event title."
+            } else if (title.length > MAX_TITLE) {
+                errors.title = `Use ${MAX_TITLE} characters or fewer.`
+            }
+
+            if (!location) {
+                errors.location = "Enter an event location."
+            } else if (location.length > MAX_LOCATION) {
+                errors.location = `Use ${MAX_LOCATION} characters or fewer.`
+            }
+
+            if (!description) {
+                errors.description = "Describe your event."
+            } else if (description.length > MAX_TEXT) {
+                errors.description = `Use ${MAX_TEXT} characters or fewer.`
+            }
+
+            let eventDateValue = event.event_date ? new Date(event.event_date) : null
+            if (req.body?.event_date !== undefined) {
+                const eventDateRaw = readBodyField(req, "event_date")
+                if (!eventDateRaw) {
+                    errors.event_date = "Choose an event date and time."
+                } else {
+                    const parsed = parseEventDateTime(eventDateRaw)
+                    if (parsed.error) {
+                        errors.event_date = parsed.error
+                    } else {
+                        const prevTime = eventDateValue && !Number.isNaN(eventDateValue.getTime()) ? eventDateValue.getTime() : null
+                        if (parsed.localDate.getTime() !== prevTime && parsed.localDate.getTime() < db.now()) {
+                            errors.event_date = "Choose a date and time in the future."
+                        } else {
+                            eventDateValue = parsed.sql
+                        }
+                    }
+                }
+            } else if (!eventDateValue || Number.isNaN(eventDateValue.getTime())) {
+                errors.event_date = "Choose a valid date and time."
+            }
+
+            const upload = req.files?.banner || req.files?.uploadedFile
+            let bannerFile = null
+            if (Array.isArray(upload)) {
+                errors.banner = "Upload a single banner image."
+            } else if (upload && upload.size !== 0) {
+                if (upload.truncated) {
+                    errors.banner = "The banner must be smaller than 2 MB."
+                } else if (!upload.data || !db.findImageType(upload.data)) {
+                    errors.banner = "The banner must be a PNG, JPG or WebP image."
+                } else {
+                    bannerFile = upload
                 }
             }
 
-            const updateFields = ["title", "description", "event_date", "location", "is_registration_open"]
-            for (let key of updateFields) {
-                if (req.body[key] !== undefined) {
-                    event[key] = req.body[key]
+            if (Object.keys(errors).length > 0) {
+                return res.status(400).send({
+                    error: Object.values(errors)[0],
+                    errors
+                })
+            }
+
+            const removeBanner = parseRegistrationFlag(req.body?.remove_banner)
+            const oldBanner = event.banner || null
+            let nextBanner = removeBanner ? null : oldBanner
+
+            if (bannerFile) {
+                nextBanner = await db.saveImage(bannerFile, "banners", "event")
+            }
+
+            try {
+                await db.updateEvent(id, title, description, eventDateValue, location, isRegistrationOpen, nextBanner)
+            } catch (err) {
+                if (bannerFile && nextBanner) {
+                    try { await db.deleteImage(nextBanner) } catch {}
                 }
+                throw err
             }
 
-            if (typeof event.is_registration_open === "string") {
-                event.is_registration_open = event.is_registration_open.toLowerCase() === "true"
+            if (oldBanner && oldBanner !== nextBanner) {
+                try { await db.deleteImage(oldBanner) } catch {}
             }
 
-            if (!event.title || !event.description || !event.event_date || !event.location || event.is_registration_open === undefined) {
-                return res.status(400).send({ error: "Title, description, event date, location, and registration status required." })
-            }
-
-            const file = req.files?.uploadedFile
-            if (file) {
-                event.banner = await db.saveImage(file, "banners", "event")
-            }
-
-            await db.updateEvent(id, event.title, event.description, event.event_date, event.location, event.is_registration_open, event.banner)
-            res.status(200).send({ message: "Event is updated." })
+            const updated = await db.getEventById(id)
+            res.status(200).send({
+                message: "Event is updated.",
+                event: updated || {
+                    ...event,
+                    title,
+                    description,
+                    event_date: eventDateValue,
+                    location,
+                    is_registration_open: isRegistrationOpen,
+                    banner: nextBanner
+                }
+            })
         } catch (err) { next(err) }
     })
 
@@ -315,6 +388,9 @@ export function createEventsRouter(deps = {}) {
             }
 
             await db.deleteEvent(id)
+            if (event.banner) {
+                try { await db.deleteImage(event.banner) } catch {}
+            }
             res.status(200).send({ message: "Event is deleted." })
         } catch (err) { next(err) }
     })

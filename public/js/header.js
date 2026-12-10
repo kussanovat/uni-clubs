@@ -608,7 +608,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       const isAdmin = currentUser?.role === "administrator";
       createClubLink.hidden = !currentUser || isAdmin;
       document.querySelectorAll("[data-hide-for-admin]").forEach((element) => {
-        element.hidden = isAdmin;
+        const requiresAuth = element.hasAttribute("data-require-auth");
+        element.hidden = isAdmin || (requiresAuth && !currentUser);
       });
       updateNotificationBadge();
       if (!currentUser) {

@@ -39,8 +39,30 @@
     <div class="section event-detail-body">
       <div class="event-detail-grid" id="eventDetailContent" data-reveal>
         <section class="event-detail-story">
-          <p class="eyebrow">About this event</p>
-          <h2>Event details</h2>
+          <div class="club-story-head">
+            <div>
+              <p class="eyebrow">About this event</p>
+              <h2>Event details</h2>
+            </div>
+
+            <div class="club-action-bar" id="eventActionBar" role="toolbar" aria-label="Event management actions" hidden>
+              <button class="club-action-btn" id="editEventBtn" type="button" title="Edit event" aria-label="Edit event">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13.8 3.2a1.9 1.9 0 0 1 2.7 2.7L6.8 15.6l-3.6.9.9-3.6 9.7-9.7z"/>
+                  <path d="m11.9 5.1 2.7 2.7"/>
+                </svg>
+              </button>
+
+              <button class="club-action-btn is-danger" id="deleteEventBtn" type="button" title="Delete event" aria-label="Delete event">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4.2 5.5h11.6M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5"/>
+                  <path d="M5.6 5.5l.8 10.1a1.5 1.5 0 0 0 1.5 1.4h4.2a1.5 1.5 0 0 0 1.5-1.4l.8-10.1"/>
+                  <path d="M8.5 8.8v5M11.5 8.8v5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="club-action-status" id="eventActionStatus" role="status" aria-live="polite"></p>
           <p class="event-detail-description" id="eventDetailDescription"></p>
         </section>
 
@@ -104,6 +126,83 @@
       </p>
     </div>
   </main>
+
+  <!-- Edit Event Modal -->
+  <div class="modal club-mgmt-modal" id="editEventModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editEventTitleHeading">
+    <div class="club-mgmt-panel club-edit-panel">
+      <button class="modal-close club-mgmt-close" id="editEventClose" type="button" aria-label="Close edit event window">&times;</button>
+      <div class="club-mgmt-header">
+        <p class="eyebrow">Event settings</p>
+        <h2 id="editEventTitleHeading">Edit event</h2>
+        <p>Update event title, schedule, location, banner, or description.</p>
+      </div>
+
+      <form id="editEventForm" novalidate>
+        <div class="field">
+          <label for="editEventTitle">Event title</label>
+          <input id="editEventTitle" name="title" type="text" maxlength="150" required>
+          <p class="field-error" id="editEventTitleError" role="alert"></p>
+        </div>
+
+        <div class="event-datetime-row">
+          <div class="field">
+            <label for="editEventDate">Date</label>
+            <input id="editEventDate" name="date" type="date" required>
+            <p class="field-error" id="editEventDateError" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="editEventTime">Time (09:00–18:00)</label>
+            <input id="editEventTime" name="time" type="time" min="09:00" max="18:00" required>
+            <p class="field-error" id="editEventTimeError" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editEventLocation">Location</label>
+          <input id="editEventLocation" name="location" type="text" maxlength="255" required>
+          <p class="field-error" id="editEventLocationError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="editEventBanner">Event banner (PNG, JPG or WebP, max 2 MB)</label>
+          <div class="edit-image-row">
+            <img class="edit-image-preview" id="editEventBannerPreview" src="/images/logo/placeholder-club.png" alt="Event banner preview">
+            <input id="editEventBanner" name="banner" type="file" accept="image/png,image/jpeg,image/webp">
+          </div>
+          <label class="field-hint" id="editEventRemoveBannerWrap" hidden>
+            <input id="editEventRemoveBanner" type="checkbox"> Remove current banner
+          </label>
+          <p class="field-error" id="editEventBannerError" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="editEventDescription">Description</label>
+          <textarea id="editEventDescription" name="description" rows="4" maxlength="2000" required></textarea>
+          <p class="field-error" id="editEventDescriptionError" role="alert"></p>
+        </div>
+
+        <p class="field-error form-error" id="editEventFormError" role="alert"></p>
+
+        <div class="club-mgmt-actions">
+          <button class="btn btn-outline-ink" id="editEventCancelBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" id="editEventSaveBtn" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal confirm-modal" id="confirmActionModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="confirm-panel">
+      <h2 id="confirmModalTitle">Confirm action</h2>
+      <p class="confirm-message" id="confirmModalMessage"></p>
+      <p class="field-error" id="confirmModalError" role="alert"></p>
+      <div class="confirm-modal-actions">
+        <button class="btn btn-danger-solid" id="confirmPrimaryBtn" type="button">Delete</button>
+        <button class="btn btn-outline-ink" id="confirmCancelBtn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <span>Coventry University</span>

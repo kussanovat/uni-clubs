@@ -91,6 +91,7 @@ if (typeof document !== "undefined" && document.getElementById("eventForm")) {
   const guardText = document.getElementById("eventGuardText");
   const successCard = document.getElementById("eventSuccess");
   const successText = document.getElementById("eventSuccessText");
+  const viewCreatedEventBtn = document.getElementById("viewCreatedEventBtn");
   const createAnotherBtn = document.getElementById("createAnotherEventBtn");
 
   const titleInput = document.getElementById("eventTitle");
@@ -658,6 +659,9 @@ if (typeof document !== "undefined" && document.getElementById("eventForm")) {
       if (response.ok) {
         form.hidden = true;
         successText.textContent = result.message || "Your event is live and now appears in Upcoming events on the main page.";
+        if (viewCreatedEventBtn) {
+          viewCreatedEventBtn.href = result.id ? `./event-details.html?id=${result.id}` : "./clubs.html#events";
+        }
         successCard.hidden = false;
         return;
       }
