@@ -61,6 +61,16 @@ if (typeof document !== 'undefined' && document.getElementById('eventsList')) {
 
     const media = element('div', 'event-news-media');
     const img = document.createElement('img');
+    img.onerror = () => {
+      if (img.dataset.fallbackApplied === '2') return;
+      if (img.dataset.fallbackApplied !== '1' && club?.banner && !img.src.endsWith(club.banner)) {
+        img.dataset.fallbackApplied = '1';
+        img.src = club.banner;
+      } else {
+        img.dataset.fallbackApplied = '2';
+        img.src = FALLBACK_EVENT_IMAGE;
+      }
+    };
     img.src = event.banner || club?.banner || FALLBACK_EVENT_IMAGE;
     img.alt = `${event.title || 'Event'} banner`;
     img.loading = 'lazy';

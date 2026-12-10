@@ -186,7 +186,19 @@ if (typeof document !== "undefined" && document.getElementById("eventDetailTitle
     timeEl.textContent = timeText;
     locationEl.textContent = locationText;
 
-    bannerEl.src = event.banner || club?.banner || FALLBACK_EVENT_BANNER;
+    const fallbackSrc = club?.banner || FALLBACK_EVENT_BANNER;
+    bannerEl.onerror = () => {
+      if (bannerEl.dataset.fallbackApplied === "2") return;
+      if (bannerEl.dataset.fallbackApplied !== "1" && club?.banner && !bannerEl.src.endsWith(club.banner)) {
+        bannerEl.dataset.fallbackApplied = "1";
+        bannerEl.src = club.banner;
+      } else {
+        bannerEl.dataset.fallbackApplied = "2";
+        bannerEl.src = FALLBACK_EVENT_BANNER;
+      }
+    };
+    delete bannerEl.dataset.fallbackApplied;
+    bannerEl.src = event.banner || fallbackSrc;
     bannerEl.alt = `${event.title} banner`;
     bannerEl.hidden = false;
   }
